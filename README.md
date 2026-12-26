@@ -7,10 +7,17 @@ After years of modelling, improving and adding suggestions, this is what bankplu
 This Plugin Is not my i just  update it, all credit go to Pulsi_
 
 # **Plugin requirements**
-1. Vault (Economy Hook)
-2. Economy Plugin (For example EssentialsX or one of the listed plugins on the Vault page)
+1. Java 25 and a compatible Paper server.
+2. Vault (economy hook).
+3. A Vault-compatible economy plugin (for example EssentialsX).
 
-_Without these 2 requirements, BankPlus won't start._
+_Without Vault and a compatible economy provider, BankPlus won't start._
+
+## Paper compatibility and downloads
+
+The project compiles against Paper `26.1.2.build.74-stable` with a Java 25 toolchain. Paper 26.2 is also a target: [the 7.1-Beta compatibility change](https://github.com/youpl/Bank-Plus/pull/1) recorded successful compilation against Paper 26.2 build 102. This is a compilation result for that release, not a guarantee of runtime compatibility with every newer Paper build.
+
+Download the appropriate JAR from [this repository's releases](https://github.com/youpl/Bank-Plus/releases), including pre-releases where applicable. Before updating a production server, back up your plugin data (and MySQL database if enabled) and test the release on a separate server.
 
 
 # **Plugin optional requirements**
