@@ -15,7 +15,7 @@ _Without Vault and a compatible economy provider, BankPlus won't start._
 
 ## Paper compatibility and downloads
 
-The project compiles against Paper `26.1.2.build.74-stable` with a Java 25 toolchain. Paper 26.2 is also a target: [the 7.1-Beta compatibility change](https://github.com/youpl/Bank-Plus/pull/1) recorded successful compilation against Paper 26.2 build 102. This is a compilation result for that release, not a guarantee of runtime compatibility with every newer Paper build.
+The project compiles against Paper `26.1.2.build.74-stable` with a Java 25 toolchain, and the same JAR runs on Paper 26.1.2, 26.2, 26.3 and 26.4. Paper 26.4 builds are still in beta, so test there before using it in production.
 
 Download the appropriate JAR from [this repository's releases](https://github.com/youpl/Bank-Plus/releases), including pre-releases where applicable. Before updating a production server, back up your plugin data (and MySQL database if enabled) and test the release on a separate server.
 

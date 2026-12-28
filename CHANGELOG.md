@@ -4,6 +4,15 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/).
 
+## [7.4-Beta] - 2026-12-28
+
+### Ajouté
+- Support de Paper 26.3 et 26.4, en plus de 26.1.2 et 26.2.
+
+### Corrigé
+- Corrigé : le JAR compilé avec l'API 26.1.2 plantait au démarrage sur Paper 26.2 et plus récent (`NoSuchMethodError: LegacyComponentSerializer.toBuilder()`), car cette méthode a changé de signature dans la version d'Adventure fournie par Paper 26.2.
+- Corrigé : les couleurs hexadécimales (`#RRGGBB`) n'étaient plus appliquées sur Paper 26.x, car la version du serveur était mal lue (`26.4` était interprété comme `1.4`).
+
 ## [7.3-Beta] - 2026-09-13
 
 ### Corrigé
