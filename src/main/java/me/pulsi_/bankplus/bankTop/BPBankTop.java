@@ -104,7 +104,7 @@ public class BPBankTop {
      */
     public static int getPlayerBankTopPosition(String name) {
         int position = -1;
-        for (int i = 0; i <= bankTop.size(); i++) {
+        for (int i = 0; i < bankTop.size(); i++) {
             BankTopPlayer p = bankTop.get(i);
             if (p != null && p.getName() != null && p.getName().equals(name)) return i + 1;
         }
