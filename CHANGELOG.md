@@ -12,6 +12,10 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/).
 ### Corrigé
 - Corrigé : le JAR compilé avec l'API 26.1.2 plantait au démarrage sur Paper 26.2 et plus récent (`NoSuchMethodError: LegacyComponentSerializer.toBuilder()`), car cette méthode a changé de signature dans la version d'Adventure fournie par Paper 26.2.
 - Corrigé : les couleurs hexadécimales (`#RRGGBB`) n'étaient plus appliquées sur Paper 26.x, car la version du serveur était mal lue (`26.4` était interprété comme `1.4`).
+- Corrigé : `/bank` plantait (`ArrayIndexOutOfBoundsException: Index -1`) quand un objet du menu n'avait pas de `Slot` valide, par exemple l'ancien objet `Items.Filler`. L'objet est maintenant ignoré avec un avertissement.
+- Corrigé : `%bankplus_banktop_position%` provoquait une erreur (et empêchait l'ouverture du menu) pour les joueurs absents du BankTop ; il renvoie maintenant `-1`.
+- Corrigé : les objets de `Required-Items` sans `Displayname` n'étaient jamais reconnus, ce qui rendait l'amélioration de la banque impossible.
+- Corrigé : les objets requis renommés ou endommagés étaient acceptés pour l'amélioration mais pas retirés de l'inventaire.
 
 ## [7.3-Beta] - 2026-09-13
 

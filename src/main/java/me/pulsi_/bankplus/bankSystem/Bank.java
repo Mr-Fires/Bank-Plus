@@ -14,6 +14,7 @@ import org.bukkit.inventory.ItemStack;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 
@@ -128,8 +129,14 @@ public class Bank {
                 BankGui.BankItem bankItem = new BankGui.BankItem().loadBankItem(itemSection);
 
                 List<Integer> slots = itemSection.getIntegerList("Slot");
-                if (slots.isEmpty()) bankGui.setBankItem(itemSection.getInt("Slot") - 1, bankItem);
-                else for (int slot : slots) bankGui.setBankItem(slot - 1, bankItem);
+                if (slots.isEmpty()) slots = Collections.singletonList(itemSection.getInt("Slot"));
+                for (int slot : slots) {
+                    if (slot < 1 || slot > bankGui.getSize()) {
+                        BPLogger.warn("The item \"" + item + "\" in the bank \"" + identifier + "\" has a missing or invalid slot (" + slot + "), skipping it.");
+                        continue;
+                    }
+                    bankGui.setBankItem(slot - 1, bankItem);
+                }
             }
         }
 

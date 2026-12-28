@@ -526,7 +526,7 @@ public class BankUtils {
         }
 
         if (isRemovingRequiredItems(bank, nextLevel) && canRemoveSafely)
-            for (ItemStack item : requiredItems) p.getInventory().removeItem(item);
+            for (ItemStack requiredItem : requiredItems) removeRequiredItem(requiredItem, p);
 
         setLevel(bank, p, nextLevel);
         BPMessages.send(p, "Bank-Upgraded");
@@ -544,6 +544,22 @@ public class BankUtils {
                     Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd);
                 }
             }
+        }
+    }
+
+    /**
+     * Remove the required amount using the same check that accepted the items, Inventory#removeItem
+     * would leave the ones with a different meta (renamed, damaged..) in the player inventory.
+     */
+    private static void removeRequiredItem(ItemStack requiredItem, Player p) {
+        int remaining = requiredItem.getAmount();
+        for (ItemStack item : p.getInventory().getContents()) {
+            if (remaining <= 0) return;
+            if (item == null || !isRequiredItem(requiredItem, item)) continue;
+
+            int removed = Math.min(remaining, item.getAmount());
+            item.setAmount(item.getAmount() - removed);
+            remaining -= removed;
         }
     }
 
@@ -675,8 +691,18 @@ public class BankUtils {
 
         ConfigurationSection requiredItemsSection = levelSection.getConfigurationSection(REQUIRED_ITEMS_FIELD);
         if (requiredItemsSection != null) {
-            for (String itemName : requiredItemsSection.getKeys(false))
-                requiredItems.put(itemName, getItemStackFromSection(requiredItemsSection.getConfigurationSection(itemName)));
+            for (String itemName : requiredItemsSection.getKeys(false)) {
+                ConfigurationSection itemSection = requiredItemsSection.getConfigurationSection(itemName);
+                ItemStack item = getItemStackFromSection(itemSection);
+
+                // Without a configured name any name is accepted, so drop the "not found" placeholder name.
+                ItemMeta meta = item.getItemMeta();
+                if (meta != null && itemSection != null && itemSection.getString(DISPLAYNAME_FIELD) == null) {
+                    meta.setDisplayName(null);
+                    item.setItemMeta(meta);
+                }
+                requiredItems.put(itemName, item);
+            }
         } else {
             String requiredItemsString = levelSection.getString(REQUIRED_ITEMS_FIELD);
             if (requiredItemsString == null || requiredItemsString.isEmpty()) return requiredItems;
