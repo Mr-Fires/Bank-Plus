@@ -29,11 +29,10 @@ import java.util.stream.Collectors;
 
 public final class BankPlus extends JavaPlugin {
 
-    public static final String actualVersion = "7.3-Beta";
+    public static final String actualVersion = "7.4-Beta";
     private static final String GITHUB_REPO = "youpl/Bank-Plus";
     private static final String GITHUB_RELEASES_URL = "https://github.com/" + GITHUB_REPO + "/releases";
 
-    private static int serverVersionInt;
     private static String serverVersion;
     private static BankPlus INSTANCE;
 
@@ -86,19 +85,6 @@ public final class BankPlus extends JavaPlugin {
 
         serverVersion = getServer().getVersion();
 
-        int index = serverVersion.lastIndexOf("MC:");
-        String version = serverVersion.substring(index, serverVersion.length() - 1);
-
-        int number;
-        try {
-            number = Integer.parseInt(version.split("\\.")[1]);
-        } catch (NumberFormatException e) {
-            BPLogger.error("Failed to identify server version, contact the developer if the issue persist!");
-            number = -1;
-        }
-
-        serverVersionInt = number;
-
         this.bpConfigs = new BPConfigs(this);
         this.bpData = new BPData(this);
         this.BPAfk = new BPAFK(this);
@@ -148,10 +134,6 @@ public final class BankPlus extends JavaPlugin {
 
     public static String getServerVersion() {
         return serverVersion;
-    }
-
-    public static int getServerVersionInt() {
-        return serverVersionInt;
     }
 
     public static String getGitHubReleasesUrl() {
